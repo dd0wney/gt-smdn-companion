@@ -1,0 +1,14 @@
+{
+  "name": "diamond_directed",
+  "description": "Diamond a->{b,c}->d: the only fixture with multiple shortest paths (sigma(a,d) = 2), exercising the fractional sigma_st(v)/sigma_st credit. Nodes b and c each get raw 0.5, normalized 0.5/6. Every edge gets raw 1.5 (full credit for its adjacent pair + half credit for (a,d)), normalized 1.5/12.",
+  "convention": {
+    "directed": true,
+    "shortest_paths": "unweighted hop count",
+    "node_normalization": "1/((n-1)(n-2)) for n > 2",
+    "edge_normalization": "1/(n(n-1)) for n > 1"
+  },
+  "nodes": ["a", "b", "c", "d"],
+  "edges": [["a", "b"], ["a", "c"], ["b", "d"], ["c", "d"]],
+  "expected_node_bc": {"a": 0.0, "b": 0.08333333333333333, "c": 0.08333333333333333, "d": 0.0},
+  "expected_edge_bc": {"a->b": 0.125, "a->c": 0.125, "b->d": 0.125, "c->d": 0.125}
+}

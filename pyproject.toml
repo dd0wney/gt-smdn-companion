@@ -1,0 +1,19 @@
+[project]
+name = "gt-smdn-companion"
+version = "1.0.0"
+description = "Proofs and simulations for the book Protecting Critical Infrastructure"
+authors = [{name = "Darragh Downey"}]
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.7.5",
+    "networkx>=3.1",
+    "numpy>=1.24.4",
+    "scipy>=1.10.1",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pytest>=8.3.5"]

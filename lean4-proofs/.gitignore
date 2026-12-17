@@ -1,0 +1,22 @@
+# Lean 4 build artifacts
+/.lake/
+/lake-packages/
+/build/
+
+# Editor files
+*.olean
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Proof-search scratch candidates (keep the dir, ignore generated files)
+/Search/*
+!/Search/.gitkeep
+
+# Generated architecture certificates (scripts/priority_flow/certify.py);
+# regenerate from the JSON exports rather than committing the Lean output
+/Certify/*
+!/Certify/.gitkeep

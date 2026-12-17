@@ -1,0 +1,19 @@
+{
+  "name": "path3_bidirected",
+  "description": "Undirected path a-b-c encoded as a bidirected digraph (each undirected edge stored as two directed edges). Node b carries ordered pairs (a,c) and (c,a): raw 2, normalized 1.0. This fixture also pins the convention equivalence that simulations/bc.py relies on: directed BC with 1/((n-1)(n-2)) on a bidirected graph equals NetworkX undirected normalized BC.",
+  "convention": {
+    "directed": true,
+    "shortest_paths": "unweighted hop count",
+    "node_normalization": "1/((n-1)(n-2)) for n > 2",
+    "edge_normalization": "1/(n(n-1)) for n > 1"
+  },
+  "nodes": ["a", "b", "c"],
+  "edges": [["a", "b"], ["b", "a"], ["b", "c"], ["c", "b"]],
+  "expected_node_bc": {"a": 0.0, "b": 1.0, "c": 0.0},
+  "expected_edge_bc": {
+    "a->b": 0.3333333333333333,
+    "b->a": 0.3333333333333333,
+    "b->c": 0.3333333333333333,
+    "c->b": 0.3333333333333333
+  }
+}

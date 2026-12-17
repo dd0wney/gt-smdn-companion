@@ -1,0 +1,17 @@
+{
+  "name": "purdue_demo",
+  "systems": [
+    {"name": "SafetyPLC", "priority": 10000},
+    {"name": "PLC", "priority": 1000},
+    {"name": "SCADA", "priority": 100},
+    {"name": "Historian", "priority": 10},
+    {"name": "EnterpriseERP", "priority": 1}
+  ],
+  "flows": [
+    ["SafetyPLC", "PLC"],
+    ["PLC", "SCADA"],
+    ["SCADA", "Historian"],
+    ["PLC", "Historian"],
+    ["Historian", "EnterpriseERP"]
+  ]
+}
