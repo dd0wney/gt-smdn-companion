@@ -1,6 +1,6 @@
 [project]
 name = "gt-smdn-companion"
-version = "1.0.0"
+version = "2026.12.19"
 description = "Proofs and simulations for the book Protecting Critical Infrastructure"
 authors = [{name = "Darragh Downey"}]
 license = {text = "MIT"}

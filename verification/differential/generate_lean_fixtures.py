@@ -150,7 +150,7 @@ def generate_fixture(fx: dict) -> str:
         ebc_raw = Fraction(0)
         edge_lemmas: List[str] = []
         for s, t in reachable:
-            se = sum(1 for p in sp[(s, t)] if (a, b) in zip(p, p[1:]))
+            se = sum(1 for p in sp[(s, t)] if (a, b) in zip(p, p[1:], strict=False))
             ebc_raw += Fraction(se, sigma[(s, t)])
             edge_lemmas.append(f"{name}_se_{s}_{t}_{a}_{b}")
             lines.append(

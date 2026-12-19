@@ -1,0 +1,106 @@
+{
+  "_comment": [
+    "Zone assignment for the published facility models. This file is the",
+    "modelling input to coverage.py and is deliberately explicit so a reader",
+    "can disagree with it. Priority follows the book's convention: higher is",
+    "more critical, and a permitted flow runs from high priority to low.",
+    "",
+    "'actors' are human and process nodes. A hardware boundary control cannot",
+    "sever an edge incident to an actor, so those edges survive enforcement",
+    "even when they run uphill. That is the load-bearing assumption of the",
+    "whole measurement: a data diode stops a packet, not a person.",
+    "",
+    "telecom_provider is deliberately absent. Its 114 nodes are a carrier",
+    "network without the safety-driven priority inversion these three share,",
+    "so a zone assignment would be invented rather than derived."
+  ],
+
+  "steves_utility": {
+    "priority": {
+      "Safety_PLC": 1000,
+      "PLC_Turbine1": 900, "PLC_Turbine2": 900, "PLC_Substation": 900,
+      "RTU_Remote1": 900, "RTU_Remote2": 900,
+      "HMI_Control1": 800, "HMI_Control2": 800, "SCADA_Server": 800,
+      "Eng_Workstation": 800,
+      "Historian_OT": 700, "OT_Switch_Core": 700, "AD_Server_OT": 700,
+      "Patch_Server": 700,
+      "Data_Diode": 500, "Firewall_ITOT": 500, "Jump_Server": 500,
+      "IT_Switch_Core": 100, "AD_Server_IT": 100, "ERP_System": 100,
+      "Email_Server": 100, "VPN_Gateway": 100,
+
+      "Control_Op1": 800, "Control_Op2": 800, "OT_Manager": 700,
+      "Plant_Manager": 700,
+      "Steve": 100, "IT_Admin": 100, "Vendor_Rep": 100,
+      "Change_Mgmt_Process": 500, "Patch_Approval": 500,
+      "Vendor_Access_Process": 500, "Incident_Response": 500
+    },
+    "actors": [
+      "Steve", "IT_Admin", "OT_Manager", "Control_Op1", "Control_Op2",
+      "Plant_Manager", "Vendor_Rep",
+      "Change_Mgmt_Process", "Patch_Approval", "Vendor_Access_Process",
+      "Incident_Response"
+    ],
+    "entries": ["VPN_Gateway", "Email_Server", "Vendor_Rep"],
+    "criticals": [
+      "Safety_PLC", "PLC_Turbine1", "PLC_Turbine2", "PLC_Substation",
+      "RTU_Remote1", "RTU_Remote2"
+    ]
+  },
+
+  "steves_utility_without_steve": {
+    "priority": {
+      "Safety_PLC": 1000,
+      "PLC_Turbine1": 900, "PLC_Turbine2": 900, "PLC_Substation": 900,
+      "RTU_Remote1": 900, "RTU_Remote2": 900,
+      "HMI_Control1": 800, "HMI_Control2": 800, "SCADA_Server": 800,
+      "Eng_Workstation": 800,
+      "Historian_OT": 700, "OT_Switch_Core": 700, "AD_Server_OT": 700,
+      "Patch_Server": 700,
+      "Data_Diode": 500, "Firewall_ITOT": 500, "Jump_Server": 500,
+      "IT_Switch_Core": 100, "AD_Server_IT": 100, "ERP_System": 100,
+      "Email_Server": 100, "VPN_Gateway": 100,
+
+      "Control_Op1": 800, "Control_Op2": 800, "OT_Manager": 700,
+      "Plant_Manager": 700,
+      "IT_Admin": 100, "Vendor_Rep": 100,
+      "Change_Mgmt_Process": 500, "Patch_Approval": 500,
+      "Vendor_Access_Process": 500, "Incident_Response": 500
+    },
+    "actors": [
+      "IT_Admin", "OT_Manager", "Control_Op1", "Control_Op2",
+      "Plant_Manager", "Vendor_Rep",
+      "Change_Mgmt_Process", "Patch_Approval", "Vendor_Access_Process",
+      "Incident_Response"
+    ],
+    "entries": ["VPN_Gateway", "Email_Server", "Vendor_Rep"],
+    "criticals": [
+      "Safety_PLC", "PLC_Turbine1", "PLC_Turbine2", "PLC_Substation",
+      "RTU_Remote1", "RTU_Remote2"
+    ]
+  },
+
+  "chemical_facility": {
+    "priority": {
+      "SIS_Controller": 1000, "SIS_Logic_Solver": 1000, "ESD_Panel": 1000,
+      "DCS_Controller1": 900, "DCS_Controller2": 900,
+      "DCS_Server": 800, "Op_Console1": 800, "Op_Console2": 800,
+      "Eng_Station": 800,
+      "Historian": 700, "OT_Firewall": 700, "Patch_Relay": 700,
+      "MES_Server": 700,
+      "DMZ_Firewall": 500, "Remote_Access": 500,
+      "Corp_Network": 100, "Corp_Firewall": 100, "ERP": 100,
+      "Site_IT": 100, "Internet_GW": 100,
+
+      "Safety_Engineer": 1000, "Process_Operator": 800,
+      "DCS_Engineer": 800, "IT_OT_Coord": 100
+    },
+    "actors": [
+      "Safety_Engineer", "Process_Operator", "DCS_Engineer", "IT_OT_Coord"
+    ],
+    "entries": ["Internet_GW", "Remote_Access", "Corp_Network"],
+    "criticals": [
+      "SIS_Controller", "SIS_Logic_Solver", "ESD_Panel",
+      "DCS_Controller1", "DCS_Controller2"
+    ]
+  }
+}

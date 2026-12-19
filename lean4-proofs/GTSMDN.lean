@@ -19,8 +19,11 @@
 import GTSMDN.Basic
 import GTSMDN.Entropy
 import GTSMDN.GTRQ
+import GTSMDN.Inhabited
+import GTSMDN.Necessity
 import GTSMDN.BetweennessCentrality
 import GTSMDN.Patching
+import GTSMDN.PortfolioScope
 import GTSMDN.SemiMarkov
 import GTSMDN.PriorityFlow
 import GTSMDN.PriorityFlowChecker
@@ -33,6 +36,8 @@ import GTSMDN.Graph.Betweenness
 import GTSMDN.Graph.Split
 import GTSMDN.Graph.Brandes
 import GTSMDN.Graph.FastBC
+import GTSMDN.Graph.Dependency
+import GTSMDN.Graph.BrandesFast
 import GTSMDN.Graph.CutEdge
 import GTSMDN.Graph.Terminal
 import GTSMDN.Graph.Upstream

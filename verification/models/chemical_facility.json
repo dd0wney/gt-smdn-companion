@@ -7,131 +7,47 @@
   },
   "source": "graphdb examples/ot-representative-models data/chemical_facility + results.json",
   "nodes": [
-    "SIS_Controller",
-    "SIS_Logic_Solver",
-    "ESD_Panel",
-    "DCS_Controller1",
-    "DCS_Controller2",
-    "DCS_Server",
-    "Op_Console1",
-    "Op_Console2",
-    "OT_Firewall",
-    "Historian",
-    "MES_Server",
-    "Eng_Station",
-    "DMZ_Firewall",
-    "Patch_Relay",
-    "Remote_Access",
     "Corp_Firewall",
     "Corp_Network",
-    "ERP",
-    "Internet_GW",
+    "DCS_Controller1",
+    "DCS_Controller2",
     "DCS_Engineer",
-    "Process_Operator",
-    "Safety_Engineer",
+    "DCS_Server",
+    "DMZ_Firewall",
+    "ERP",
+    "ESD_Panel",
+    "Eng_Station",
+    "Historian",
     "IT_OT_Coord",
+    "Internet_GW",
+    "MES_Server",
+    "OT_Firewall",
+    "Op_Console1",
+    "Op_Console2",
+    "Patch_Relay",
+    "Process_Operator",
+    "Remote_Access",
+    "SIS_Controller",
+    "SIS_Logic_Solver",
+    "Safety_Engineer",
     "Site_IT"
   ],
   "edges": [
     [
-      "SIS_Controller",
-      "SIS_Logic_Solver"
-    ],
-    [
-      "DCS_Server",
-      "DCS_Controller2"
-    ],
-    [
-      "DCS_Server",
-      "Op_Console1"
-    ],
-    [
-      "Op_Console1",
-      "DCS_Server"
-    ],
-    [
-      "DCS_Server",
-      "Op_Console2"
-    ],
-    [
-      "Op_Console2",
-      "DCS_Server"
-    ],
-    [
-      "DCS_Server",
-      "OT_Firewall"
-    ],
-    [
-      "OT_Firewall",
-      "DCS_Server"
-    ],
-    [
-      "OT_Firewall",
-      "Historian"
-    ],
-    [
-      "Historian",
-      "OT_Firewall"
-    ],
-    [
-      "OT_Firewall",
-      "MES_Server"
-    ],
-    [
-      "SIS_Logic_Solver",
-      "SIS_Controller"
-    ],
-    [
-      "MES_Server",
-      "OT_Firewall"
-    ],
-    [
-      "OT_Firewall",
-      "Eng_Station"
-    ],
-    [
-      "Eng_Station",
-      "OT_Firewall"
-    ],
-    [
-      "OT_Firewall",
-      "DMZ_Firewall"
-    ],
-    [
-      "DMZ_Firewall",
-      "OT_Firewall"
-    ],
-    [
-      "DMZ_Firewall",
-      "Patch_Relay"
-    ],
-    [
-      "Patch_Relay",
-      "DMZ_Firewall"
-    ],
-    [
-      "DMZ_Firewall",
-      "Remote_Access"
-    ],
-    [
-      "Remote_Access",
-      "DMZ_Firewall"
-    ],
-    [
-      "DMZ_Firewall",
-      "Corp_Firewall"
-    ],
-    [
-      "SIS_Logic_Solver",
-      "ESD_Panel"
-    ],
-    [
-      "Corp_Firewall",
-      "DMZ_Firewall"
-    ],
-    [
       "Corp_Firewall",
       "Corp_Network"
+    ],
+    [
+      "Corp_Firewall",
+      "DMZ_Firewall"
+    ],
+    [
+      "Corp_Firewall",
+      "IT_OT_Coord"
+    ],
+    [
+      "Corp_Firewall",
+      "Site_IT"
     ],
     [
       "Corp_Network",
@@ -142,72 +58,224 @@
       "ERP"
     ],
     [
-      "ERP",
-      "Corp_Network"
-    ],
-    [
       "Corp_Network",
       "Internet_GW"
     ],
     [
-      "Internet_GW",
-      "Corp_Network"
-    ],
-    [
-      "DCS_Engineer",
-      "Eng_Station"
-    ],
-    [
-      "Eng_Station",
-      "DCS_Engineer"
-    ],
-    [
-      "DCS_Engineer",
-      "DCS_Server"
-    ],
-    [
-      "ESD_Panel",
-      "SIS_Logic_Solver"
-    ],
-    [
-      "DCS_Server",
-      "DCS_Engineer"
-    ],
-    [
-      "DCS_Engineer",
-      "DCS_Controller1"
+      "Corp_Network",
+      "Site_IT"
     ],
     [
       "DCS_Controller1",
       "DCS_Engineer"
     ],
     [
-      "DCS_Engineer",
-      "DCS_Controller2"
+      "DCS_Controller1",
+      "DCS_Server"
     ],
     [
       "DCS_Controller2",
       "DCS_Engineer"
     ],
     [
-      "Process_Operator",
+      "DCS_Controller2",
+      "DCS_Server"
+    ],
+    [
+      "DCS_Engineer",
+      "DCS_Controller1"
+    ],
+    [
+      "DCS_Engineer",
+      "DCS_Controller2"
+    ],
+    [
+      "DCS_Engineer",
+      "DCS_Server"
+    ],
+    [
+      "DCS_Engineer",
+      "Eng_Station"
+    ],
+    [
+      "DCS_Engineer",
+      "IT_OT_Coord"
+    ],
+    [
+      "DCS_Server",
+      "DCS_Controller1"
+    ],
+    [
+      "DCS_Server",
+      "DCS_Controller2"
+    ],
+    [
+      "DCS_Server",
+      "DCS_Engineer"
+    ],
+    [
+      "DCS_Server",
+      "OT_Firewall"
+    ],
+    [
+      "DCS_Server",
       "Op_Console1"
+    ],
+    [
+      "DCS_Server",
+      "Op_Console2"
+    ],
+    [
+      "DCS_Server",
+      "SIS_Controller"
+    ],
+    [
+      "DCS_Server",
+      "Safety_Engineer"
+    ],
+    [
+      "DMZ_Firewall",
+      "Corp_Firewall"
+    ],
+    [
+      "DMZ_Firewall",
+      "IT_OT_Coord"
+    ],
+    [
+      "DMZ_Firewall",
+      "OT_Firewall"
+    ],
+    [
+      "DMZ_Firewall",
+      "Patch_Relay"
+    ],
+    [
+      "DMZ_Firewall",
+      "Remote_Access"
+    ],
+    [
+      "DMZ_Firewall",
+      "Site_IT"
+    ],
+    [
+      "ERP",
+      "Corp_Network"
+    ],
+    [
+      "ESD_Panel",
+      "SIS_Logic_Solver"
+    ],
+    [
+      "Eng_Station",
+      "DCS_Engineer"
+    ],
+    [
+      "Eng_Station",
+      "OT_Firewall"
+    ],
+    [
+      "Historian",
+      "OT_Firewall"
+    ],
+    [
+      "IT_OT_Coord",
+      "Corp_Firewall"
+    ],
+    [
+      "IT_OT_Coord",
+      "DCS_Engineer"
+    ],
+    [
+      "IT_OT_Coord",
+      "DMZ_Firewall"
+    ],
+    [
+      "IT_OT_Coord",
+      "OT_Firewall"
+    ],
+    [
+      "IT_OT_Coord",
+      "Patch_Relay"
+    ],
+    [
+      "IT_OT_Coord",
+      "Remote_Access"
+    ],
+    [
+      "IT_OT_Coord",
+      "Site_IT"
+    ],
+    [
+      "Internet_GW",
+      "Corp_Network"
+    ],
+    [
+      "MES_Server",
+      "OT_Firewall"
+    ],
+    [
+      "OT_Firewall",
+      "DCS_Server"
+    ],
+    [
+      "OT_Firewall",
+      "DMZ_Firewall"
+    ],
+    [
+      "OT_Firewall",
+      "Eng_Station"
+    ],
+    [
+      "OT_Firewall",
+      "Historian"
+    ],
+    [
+      "OT_Firewall",
+      "IT_OT_Coord"
+    ],
+    [
+      "OT_Firewall",
+      "MES_Server"
+    ],
+    [
+      "Op_Console1",
+      "DCS_Server"
     ],
     [
       "Op_Console1",
       "Process_Operator"
     ],
     [
-      "Process_Operator",
-      "Op_Console2"
+      "Op_Console2",
+      "DCS_Server"
     ],
     [
       "Op_Console2",
       "Process_Operator"
     ],
     [
-      "Safety_Engineer",
-      "SIS_Controller"
+      "Patch_Relay",
+      "DMZ_Firewall"
+    ],
+    [
+      "Patch_Relay",
+      "IT_OT_Coord"
+    ],
+    [
+      "Process_Operator",
+      "Op_Console1"
+    ],
+    [
+      "Process_Operator",
+      "Op_Console2"
+    ],
+    [
+      "Remote_Access",
+      "DMZ_Firewall"
+    ],
+    [
+      "Remote_Access",
+      "IT_OT_Coord"
     ],
     [
       "SIS_Controller",
@@ -215,11 +283,19 @@
     ],
     [
       "SIS_Controller",
+      "SIS_Logic_Solver"
+    ],
+    [
+      "SIS_Controller",
       "Safety_Engineer"
     ],
     [
-      "Safety_Engineer",
-      "SIS_Logic_Solver"
+      "SIS_Logic_Solver",
+      "ESD_Panel"
+    ],
+    [
+      "SIS_Logic_Solver",
+      "SIS_Controller"
     ],
     [
       "SIS_Logic_Solver",
@@ -230,104 +306,28 @@
       "DCS_Server"
     ],
     [
-      "DCS_Server",
-      "Safety_Engineer"
-    ],
-    [
-      "IT_OT_Coord",
-      "OT_Firewall"
-    ],
-    [
-      "OT_Firewall",
-      "IT_OT_Coord"
-    ],
-    [
-      "IT_OT_Coord",
-      "DMZ_Firewall"
-    ],
-    [
-      "DMZ_Firewall",
-      "IT_OT_Coord"
-    ],
-    [
-      "IT_OT_Coord",
-      "Corp_Firewall"
-    ],
-    [
-      "DCS_Server",
+      "Safety_Engineer",
       "SIS_Controller"
     ],
     [
-      "Corp_Firewall",
-      "IT_OT_Coord"
-    ],
-    [
-      "IT_OT_Coord",
-      "Remote_Access"
-    ],
-    [
-      "Remote_Access",
-      "IT_OT_Coord"
-    ],
-    [
-      "IT_OT_Coord",
-      "Patch_Relay"
-    ],
-    [
-      "Patch_Relay",
-      "IT_OT_Coord"
-    ],
-    [
-      "IT_OT_Coord",
-      "DCS_Engineer"
-    ],
-    [
-      "DCS_Engineer",
-      "IT_OT_Coord"
-    ],
-    [
-      "IT_OT_Coord",
-      "Site_IT"
+      "Safety_Engineer",
+      "SIS_Logic_Solver"
     ],
     [
       "Site_IT",
-      "IT_OT_Coord"
+      "Corp_Firewall"
     ],
     [
       "Site_IT",
       "Corp_Network"
     ],
     [
-      "DCS_Controller1",
-      "DCS_Server"
-    ],
-    [
-      "Corp_Network",
-      "Site_IT"
-    ],
-    [
-      "Site_IT",
-      "Corp_Firewall"
-    ],
-    [
-      "Corp_Firewall",
-      "Site_IT"
-    ],
-    [
       "Site_IT",
       "DMZ_Firewall"
     ],
     [
-      "DMZ_Firewall",
-      "Site_IT"
-    ],
-    [
-      "DCS_Server",
-      "DCS_Controller1"
-    ],
-    [
-      "DCS_Controller2",
-      "DCS_Server"
+      "Site_IT",
+      "IT_OT_Coord"
     ]
   ],
   "expected_node_bc": [
@@ -356,11 +356,11 @@
       0.1462450592885375
     ],
     [
-      "Site_IT",
+      "Corp_Firewall",
       0.1126482213438735
     ],
     [
-      "Corp_Firewall",
+      "Site_IT",
       0.1126482213438735
     ],
     [
@@ -376,11 +376,11 @@
       0.07905138339920947
     ],
     [
-      "Op_Console2",
+      "Op_Console1",
       0.04150197628458498
     ],
     [
-      "Op_Console1",
+      "Op_Console2",
       0.04150197628458498
     ],
     [
@@ -392,7 +392,15 @@
       0.001976284584980237
     ],
     [
-      "Internet_GW",
+      "DCS_Controller1",
+      0.0
+    ],
+    [
+      "DCS_Controller2",
+      0.0
+    ],
+    [
+      "ERP",
       0.0
     ],
     [
@@ -404,15 +412,11 @@
       0.0
     ],
     [
-      "ERP",
+      "Internet_GW",
       0.0
     ],
     [
-      "Remote_Access",
-      0.0
-    ],
-    [
-      "DCS_Controller2",
+      "MES_Server",
       0.0
     ],
     [
@@ -420,11 +424,7 @@
       0.0
     ],
     [
-      "DCS_Controller1",
-      0.0
-    ],
-    [
-      "MES_Server",
+      "Remote_Access",
       0.0
     ]
   ]

@@ -7,8 +7,8 @@ expectations (verification/fixtures/*.json):
    (BC(v) = sum over s,t of sigma_st(v)/sigma_st), deliberately a different
    algorithm from Brandes;
 2. NetworkX (directed, normalized) — a widely-reviewed third party;
-3. graphdb's Brandes (node + edge in one pass) — exercised by the Go test
-   in verification/differential/go/, which reads the same fixtures.
+3. graphdb's Brandes (node + edge in one pass) — exercised by a Go test in
+   the graphdb repository, which reads the same fixtures.
 
 The fixtures use graphdb's conventions: directed shortest paths, node
 normalization 1/((n-1)(n-2)), edge normalization 1/(n(n-1)). The

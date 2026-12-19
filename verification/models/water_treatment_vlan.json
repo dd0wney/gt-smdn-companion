@@ -7,61 +7,33 @@
   },
   "source": "graphdb examples/ot-representative-models data/water_vlan + results.json",
   "nodes": [
+    "Eng_Laptop",
+    "HMI_1",
+    "HMI_2",
+    "Historian",
+    "L3_Core_Switch",
+    "Operator_PC",
     "PLC_Chlorine",
     "PLC_Filtration",
     "PLC_Pumping",
-    "HMI_1",
-    "HMI_2",
+    "Router_WAN",
     "SCADA_Server",
-    "Historian",
     "Switch_A",
     "Switch_B",
-    "Switch_C",
-    "Eng_Laptop",
-    "Operator_PC",
-    "Router_WAN",
-    "L3_Core_Switch"
+    "Switch_C"
   ],
   "edges": [
     [
-      "Switch_A",
-      "L3_Core_Switch"
-    ],
-    [
-      "Switch_A",
-      "PLC_Filtration"
-    ],
-    [
-      "PLC_Pumping",
-      "Switch_A"
-    ],
-    [
-      "Switch_A",
-      "PLC_Pumping"
+      "Eng_Laptop",
+      "Switch_C"
     ],
     [
       "HMI_1",
       "Switch_B"
     ],
     [
-      "Switch_B",
-      "HMI_1"
-    ],
-    [
       "HMI_2",
       "Switch_B"
-    ],
-    [
-      "Switch_B",
-      "HMI_2"
-    ],
-    [
-      "SCADA_Server",
-      "Switch_B"
-    ],
-    [
-      "Switch_B",
-      "SCADA_Server"
     ],
     [
       "Historian",
@@ -69,50 +41,22 @@
     ],
     [
       "L3_Core_Switch",
-      "Switch_A"
-    ],
-    [
-      "Switch_C",
-      "Historian"
-    ],
-    [
-      "Eng_Laptop",
-      "Switch_C"
-    ],
-    [
-      "Switch_C",
-      "Eng_Laptop"
-    ],
-    [
-      "Operator_PC",
-      "Switch_C"
-    ],
-    [
-      "Switch_C",
-      "Operator_PC"
-    ],
-    [
-      "Router_WAN",
-      "L3_Core_Switch"
-    ],
-    [
-      "L3_Core_Switch",
       "Router_WAN"
     ],
     [
-      "Switch_B",
-      "L3_Core_Switch"
+      "L3_Core_Switch",
+      "Switch_A"
     ],
     [
       "L3_Core_Switch",
       "Switch_B"
     ],
     [
-      "Switch_C",
-      "L3_Core_Switch"
+      "L3_Core_Switch",
+      "Switch_C"
     ],
     [
-      "L3_Core_Switch",
+      "Operator_PC",
       "Switch_C"
     ],
     [
@@ -120,12 +64,68 @@
       "Switch_A"
     ],
     [
+      "PLC_Filtration",
+      "Switch_A"
+    ],
+    [
+      "PLC_Pumping",
+      "Switch_A"
+    ],
+    [
+      "Router_WAN",
+      "L3_Core_Switch"
+    ],
+    [
+      "SCADA_Server",
+      "Switch_B"
+    ],
+    [
+      "Switch_A",
+      "L3_Core_Switch"
+    ],
+    [
       "Switch_A",
       "PLC_Chlorine"
     ],
     [
-      "PLC_Filtration",
-      "Switch_A"
+      "Switch_A",
+      "PLC_Filtration"
+    ],
+    [
+      "Switch_A",
+      "PLC_Pumping"
+    ],
+    [
+      "Switch_B",
+      "HMI_1"
+    ],
+    [
+      "Switch_B",
+      "HMI_2"
+    ],
+    [
+      "Switch_B",
+      "L3_Core_Switch"
+    ],
+    [
+      "Switch_B",
+      "SCADA_Server"
+    ],
+    [
+      "Switch_C",
+      "Eng_Laptop"
+    ],
+    [
+      "Switch_C",
+      "Historian"
+    ],
+    [
+      "Switch_C",
+      "L3_Core_Switch"
+    ],
+    [
+      "Switch_C",
+      "Operator_PC"
     ]
   ],
   "expected_node_bc": [
@@ -138,31 +138,15 @@
       0.4230769230769231
     ],
     [
-      "Switch_C",
-      0.4230769230769231
-    ],
-    [
       "Switch_B",
       0.4230769230769231
     ],
     [
-      "HMI_2",
-      0.0
+      "Switch_C",
+      0.4230769230769231
     ],
     [
-      "SCADA_Server",
-      0.0
-    ],
-    [
-      "Historian",
-      0.0
-    ],
-    [
-      "PLC_Pumping",
-      0.0
-    ],
-    [
-      "PLC_Filtration",
+      "Eng_Laptop",
       0.0
     ],
     [
@@ -170,11 +154,11 @@
       0.0
     ],
     [
-      "PLC_Chlorine",
+      "HMI_2",
       0.0
     ],
     [
-      "Eng_Laptop",
+      "Historian",
       0.0
     ],
     [
@@ -182,7 +166,23 @@
       0.0
     ],
     [
+      "PLC_Chlorine",
+      0.0
+    ],
+    [
+      "PLC_Filtration",
+      0.0
+    ],
+    [
+      "PLC_Pumping",
+      0.0
+    ],
+    [
       "Router_WAN",
+      0.0
+    ],
+    [
+      "SCADA_Server",
       0.0
     ]
   ]

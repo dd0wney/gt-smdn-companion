@@ -2,8 +2,8 @@
 
 Enumerates declarations *Lean-natively* (over `env.constants`, via
 `collectAxioms`) rather than by regex over source, so a `private` or
-`section`-nested theorem cannot hide from the gate. This is the sweep that would
-have caught the unsound B.7.6b axiom. Python owns the clean/unclean decision
+`section`-nested theorem cannot hide from the gate. An unsound axiom anywhere in
+the project would show here. Python owns the clean/unclean decision
 (reusing `axioms_are_clean`), so "clean" means the same thing here as in the
 oracle.
 """
@@ -121,7 +121,7 @@ def run_audit(lean_root: Path, timeout: int = 300) -> Dict[str, List[str]]:
 def main(argv: List[str]) -> int:
     ap = argparse.ArgumentParser(description="GTSMDN soundness sweep (#print axioms for every decl).")
     ap.add_argument("--lean-root", default="lean4-proofs")
-    ap.add_argument("-o", "--out", default="docs/audits/proof-search-soundness.md")
+    ap.add_argument("-o", "--out", default="output/proof-audit.md")
     args = ap.parse_args(argv)
 
     results = run_audit(Path(args.lean_root).resolve())

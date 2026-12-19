@@ -1,4 +1,4 @@
 {
-  "generated_by": "scripts/companion/export.py",
-  "book_commit": "b29e0fc2c922b232690d6e92d13d93a3b7aadba8"
+  "generated_from": "the book's source repository",
+  "book_commit": "a7e1f863bd9345b8f3886008cfd2cde9e11e417b"
 }

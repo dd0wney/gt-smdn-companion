@@ -129,13 +129,13 @@ theorem GT_RQ_node_antitone_entropy (μ : RecoveryRate) (cr : CompromiseRate) (b
 
 /-- **`E_max` is the conservative choice.** For the same tracked CVEs, scoring
     entropy by the worst vulnerability never reports more resilience than scoring
-    it by the weighted average. -/
-theorem GT_RQ_maxEntropy_le_avgEntropy {ι : Type*} (T : Finset ι) (hne : T.Nonempty)
+    it by the weighted average. Both are taken before any patch (`P = ∅`). -/
+theorem GT_RQ_maxEntropy_le_avgEntropy {ι : Type*} [DecidableEq ι] (T : Finset ι)
     (v : ι → Vulnerability) (w : ι → Weight)
     (μ : RecoveryRate) (cr : CompromiseRate) (bc : BC) :
-    GT_RQ_node μ cr bc (Entropy.maxEntropy T hne v) ≤
+    GT_RQ_node μ cr bc (Entropy.maxEntropy T ∅ v) ≤
       GT_RQ_node μ cr bc (Entropy.avgEntropy T v w) :=
-  GT_RQ_node_antitone_entropy μ cr bc (Entropy.avgEntropy_le_maxEntropy T hne v w)
+  GT_RQ_node_antitone_entropy μ cr bc (Entropy.avgEntropy_le_maxEntropy T v w)
 
 /-! ## The master equation: `γ₀` and the choice of time unit
 

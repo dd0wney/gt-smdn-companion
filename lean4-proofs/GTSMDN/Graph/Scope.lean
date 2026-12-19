@@ -10,7 +10,7 @@
   * adding a vertex can lower a critical node's BC below the critical threshold,
     so the hypothesis of `bc_preserves_criticality` is not automatic;
   * the best edge can lose to the best node after normalization, so the
-    whole-graph form of Corollary B.1.2f is not a theorem.
+    whole-graph form of Remark B.1.2f is not a theorem.
 -/
 
 import GTSMDN.Graph.FastBC

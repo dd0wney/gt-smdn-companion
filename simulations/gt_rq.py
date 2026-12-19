@@ -16,10 +16,10 @@ GT-RQ = μ_eff / (λ_eff + γ₀E), with γ₀ = 1 period⁻¹):
           distribution, 0.99 for a single chokepoint. Higher = more fragile,
           the same orientation as Entropy.lean.
 
-Targeting enters once, through (1 + BC_target). (Before 2026-12-16 adversarial
-mode also multiplied V and I each by a 1–3× "boost" drawn from the BC p75/mean
-ratio; that counted targeting three times and collapsed to its floor on the most
-concentrated graphs, so it was removed.)
+Targeting enters once, through (1 + BC_target). (Adversarial mode does not
+multiply V and I by a boost drawn from the BC p75/mean ratio, because that would
+count targeting three times and collapse to the floor on the most concentrated
+graphs.)
 
 E_topo is a share-concentration proxy, not a magnitude: it ignores how large
 the BCs are and is sensitive to node count and pendant vertices (a complete
@@ -41,6 +41,16 @@ from dataclasses import dataclass
 from typing import Optional, Sequence
 from loader import load_snapshot
 from bc import get_all_bc, compute_bc_networkx
+from tail_risk import (
+    BOOTSTRAP_SEED,
+    DEFAULT_RESAMPLES,
+    TailEstimate,
+    cvar_at,
+    ensemble_interval,
+    paired_ratio_interval,
+    tail_interval,
+    var_at,
+)
 
 SEED = 42
 N_ITER = 10_000
@@ -105,6 +115,9 @@ class GTRQParams:
     i_alpha: float = 2.0   # I ~ Beta(2,3), mean 0.4 (most attacks moderate)
     i_beta: float = 3.0
 
+# One shared default: GTRQParams is frozen, so sharing it cannot leak state.
+DEFAULT_PARAMS = GTRQParams()
+
 
 @dataclass
 class GTRQResult:
@@ -120,13 +133,6 @@ class GTRQResult:
     bc_factor: float = 1.0              # (1 + BC_target) multiplier on λ_eff
     risk_var95_ci: Optional[tuple] = None   # 95% percentile-bootstrap CI
     risk_cvar95_ci: Optional[tuple] = None
-
-
-def _var_cvar(risk: np.ndarray) -> tuple:
-    var95 = float(np.percentile(risk, 95))
-    tail = risk[risk >= var95]
-    cvar95 = float(np.mean(tail)) if len(tail) > 0 else var95
-    return var95, cvar95
 
 
 def bootstrap_risk_ci(
@@ -163,23 +169,21 @@ def bootstrap_risk_ci(
     return (float(v_lo), float(v_hi)), (float(c_lo), float(c_hi))
 
 
-def simulate_gt_rq(
-    bc_values: Sequence[float],
-    adversarial: bool = False,
-    n_iter: int = N_ITER,
-    seed: int = SEED,
-    params: GTRQParams = GTRQParams(),
-    model_name: str = "in_memory",
-    n_boot: int = 0,
-) -> GTRQResult:
-    """The single canonical GT-RQ Monte Carlo kernel.
+def _draw_risk(
+    bc_arr: np.ndarray,
+    adversarial: bool,
+    n_iter: int,
+    seed: int,
+    params: GTRQParams,
+) -> tuple:
+    """Draw one campaign. Returns (gt_rq, risk, bc_factor, e_topo).
 
-    Every caller (CLI, scenarios, sensitivity) goes through here so the formula
-    cannot drift between modules. `n_boot > 0` adds bootstrap CIs.
+    Both arrays come back from one call, because `risk` is not exactly
+    invertible from `gt_rq` in floating point. Recovering one from the other
+    would shift the published means in the last digits.
     """
     if n_iter < 1:
         raise ValueError(f"n_iter must be >= 1, got {n_iter}")
-    bc_arr = np.asarray(bc_values, dtype=float)
     rng = np.random.default_rng(seed)
 
     # Draw order is part of the reproducibility contract — do not reorder.
@@ -202,7 +206,26 @@ def simulate_gt_rq(
     gt_rq = (D * R) / ((A * V * I) * bc_factor + e_topo)
     # D×R can be 0 only on a measure-zero Beta draw; guard the reciprocal anyway.
     risk = 1.0 / np.maximum(gt_rq, 1e-12)
-    var95, cvar95 = _var_cvar(risk)
+    return gt_rq, risk, bc_factor, e_topo
+
+
+def simulate_gt_rq(
+    bc_values: Sequence[float],
+    adversarial: bool = False,
+    n_iter: int = N_ITER,
+    seed: int = SEED,
+    params: GTRQParams = DEFAULT_PARAMS,
+    model_name: str = "in_memory",
+    n_boot: int = 0,
+) -> GTRQResult:
+    """The single canonical GT-RQ Monte Carlo kernel.
+
+    Every caller (CLI, scenarios, sensitivity) goes through here so the formula
+    cannot drift between modules. `n_boot > 0` adds bootstrap CIs.
+    """
+    bc_arr = np.asarray(bc_values, dtype=float)
+    gt_rq, risk, bc_factor, e_topo = _draw_risk(bc_arr, adversarial, n_iter, seed, params)
+    var95, cvar95 = var_at(risk), cvar_at(risk)
 
     var_ci = cvar_ci = None
     if n_boot > 0:
@@ -239,6 +262,25 @@ def run_gt_rq_simulation(
                           seed=seed, model_name=model_name, n_boot=n_boot)
 
 
+def risk_samples(
+    model_name: str,
+    adversarial: bool = False,
+    n_iter: int = N_ITER,
+    seed: int = SEED,
+    params: GTRQParams = DEFAULT_PARAMS,
+) -> np.ndarray:
+    """The raw risk draws, before any tail statistic collapses them.
+
+    Exposed so an interval is computed on the same sample the point estimate
+    came from. It also lets the two arms be resampled *together*: both are
+    seeded identically and drawn in the same order, so they share common
+    random numbers and differ only by the targeting factor. Discarding that
+    pairing widens the multiplier's interval until it spans 1.0.
+    """
+    bc_arr = np.asarray(_get_bc_list(model_name, load_snapshot(model_name)), dtype=float)
+    return _draw_risk(bc_arr, adversarial, n_iter, seed, params)[1]
+
+
 def adversarial_multiplier(random_result: GTRQResult, adversarial_result: GTRQResult) -> float:
     """Risk increase from adversarial targeting vs random: CVaR ratio."""
     if random_result.risk_cvar95 <= 0:
@@ -246,11 +288,82 @@ def adversarial_multiplier(random_result: GTRQResult, adversarial_result: GTRQRe
     return adversarial_result.risk_cvar95 / random_result.risk_cvar95
 
 
+def adversarial_multiplier_interval(
+    model_name: str,
+    n_iter: int = N_ITER,
+    seed: int = SEED,
+    n_resamples: int = DEFAULT_RESAMPLES,
+    bootstrap_seed: int = BOOTSTRAP_SEED,
+) -> TailEstimate:
+    """The CVaR multiplier with a paired bootstrap interval.
+
+    Paired, because both arms come from one seed and one draw order. An
+    unpaired resample reports an interval roughly twenty times wider that
+    spans 1.0, which would say adversarial targeting might lower tail risk.
+    The simulation cannot produce that: the boost only ever raises V and I.
+    """
+    return paired_ratio_interval(
+        risk_samples(model_name, adversarial=False, n_iter=n_iter, seed=seed),
+        risk_samples(model_name, adversarial=True, n_iter=n_iter, seed=seed),
+        cvar_at, n_resamples=n_resamples, seed=bootstrap_seed)
+
+
+# Simulation seeds the ensemble runs over. Each costs about four milliseconds,
+# so breadth is nearly free here; the expensive part was always the bootstrap.
+# 200 seeds puts the 2.5th and 97.5th percentiles on real data rather than on
+# an extrapolation from the two extreme draws.
+ENSEMBLE_SEEDS: tuple[int, ...] = tuple(range(SEED, SEED + 200))
+
+
+def multiplier_at_seed(model_name: str, seed: int, n_iter: int = N_ITER) -> float:
+    """The CVaR multiplier from one whole simulation run."""
+    baseline = risk_samples(model_name, adversarial=False, n_iter=n_iter, seed=seed)
+    treatment = risk_samples(model_name, adversarial=True, n_iter=n_iter, seed=seed)
+    denominator = cvar_at(baseline)
+    return float(cvar_at(treatment) / denominator) if denominator else float("nan")
+
+
+def adversarial_multiplier_ensemble(
+    model_name: str,
+    n_iter: int = N_ITER,
+    seeds: tuple[int, ...] = ENSEMBLE_SEEDS,
+) -> TailEstimate:
+    """The CVaR multiplier with an interval that re-runs the simulation.
+
+    `adversarial_multiplier_interval` resamples one draw, so it cannot see how
+    the multiplier moves from one seed to the next. On 200 held-out seeds it
+    holds 67-79% of them, where a 95% interval should hold about 95%. This runs
+    the simulation at each seed instead and reports where the results fall; on
+    the same held-out seeds it holds 93-95%.
+
+    Prefer this for anything published. Keep the bootstrap for the question it
+    does answer: how much of the interval is sampling error within one run.
+    """
+    return ensemble_interval(
+        [multiplier_at_seed(model_name, s, n_iter) for s in seeds], seeds=seeds)
+
+
+def cvar_interval(
+    model_name: str,
+    adversarial: bool = False,
+    n_iter: int = N_ITER,
+    seed: int = SEED,
+    n_resamples: int = DEFAULT_RESAMPLES,
+    bootstrap_seed: int = BOOTSTRAP_SEED,
+) -> TailEstimate:
+    """Interval on one arm's CVaR, so the report can stop implying precision."""
+    return tail_interval(
+        risk_samples(model_name, adversarial, n_iter, seed),
+        cvar_at, n_resamples=n_resamples, seed=bootstrap_seed)
+
+
 def _fmt_ci(ci: Optional[tuple]) -> str:
     return f"[{ci[0]:.3f}, {ci[1]:.3f}]" if ci else "n/a"
 
 
-def print_report(random_r: GTRQResult, adv_r: GTRQResult) -> None:
+def print_report(random_r: GTRQResult, adv_r: GTRQResult,
+                 interval: TailEstimate | None = None) -> None:
+    """Print the GT-RQ summary, with the multiplier's interval when given."""
     mult = adversarial_multiplier(random_r, adv_r)
     print(f"\n{'='*65}")
     print(f"GT-RQ — {random_r.model_name.upper()}")
@@ -265,10 +378,27 @@ def print_report(random_r: GTRQResult, adv_r: GTRQResult) -> None:
               f"{r.risk_var95:>12.3f} {r.risk_cvar95:>13.3f}")
         print(f"  {'':<12} {'95% CI':>7} {'':>11} {'':>10} "
               f"{_fmt_ci(r.risk_var95_ci):>12} {_fmt_ci(r.risk_cvar95_ci):>13}")
+
     # The book's 3–30× figure is the Stackelberg attack-*probability* ratio
     # P(targeted)/P(random); this is the GT-RQ CVaR *severity* ratio — a
-    # different quantity (VALIDATION.md §5), so it is reported, not gated.
-    print(f"\n  Adversarial CVaR severity multiplier: {mult:.2f}×")
+    # different quantity, so it is reported, not gated.
+    if interval is None:
+        print(f"\n  Adversarial CVaR severity multiplier: {mult:.2f}×")
+    else:
+        # An ensemble counts whole simulation runs; a bootstrap counts
+        # resamples of one run. Labelling both "resamples" hid the difference
+        # that matters, which is what the interval can and cannot see.
+        unit = ("simulation seeds" if interval.method == "ensemble"
+                else "resamples, paired")
+        print(f"\n  Adversarial CVaR severity multiplier: {mult:.2f}× "
+              f"[{interval.low:.2f}, {interval.high:.2f}] "
+              f"({int(100 * interval.level)}% {interval.method}, "
+              f"{interval.n_resamples} {unit})")
+        verdict = ("excludes 1.0, so the increase is not sampling noise"
+                   if interval.low > 1.0 else
+                   "SPANS 1.0 — this simulation cannot separate adversarial "
+                   "targeting from random targeting")
+        print(f"  {verdict}")
 
 
 def result_to_dict(r: GTRQResult) -> dict:
@@ -306,11 +436,14 @@ def main(argv: Optional[list] = None) -> int:
         try:
             rand_r = run_gt_rq_simulation(model, adversarial=False, n_boot=args.n_boot)
             adv_r = run_gt_rq_simulation(model, adversarial=True, n_boot=args.n_boot)
+            # The ensemble, not the bootstrap: the bootstrap resamples one
+            # draw and cannot see seed-to-seed variation.
+            interval = adversarial_multiplier_ensemble(model)
         except (FileNotFoundError, KeyError, ValueError) as e:
             print(f"\n{model}: ERROR — {e}", file=sys.stderr)
             failures.append(model)
             continue
-        print_report(rand_r, adv_r)
+        print_report(rand_r, adv_r, interval)
         report["models"][model] = {
             "random": result_to_dict(rand_r),
             "adversarial": result_to_dict(adv_r),

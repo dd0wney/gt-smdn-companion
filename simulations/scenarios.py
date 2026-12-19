@@ -17,9 +17,6 @@ from dataclasses import dataclass
 import numpy as np
 import networkx as nx
 from loader import load_snapshot
-from bc import compute_bc_networkx
-from cascade import run_cascade_simulation
-from gt_rq import run_gt_rq_simulation, adversarial_multiplier
 
 SEED = 42
 N_ITER = 10_000
@@ -83,9 +80,7 @@ def run_layer_scenarios(
                 continue
 
             # Run cascade via a minimal inline version using layer BC
-            from cascade import (BETA_MIN, BETA_MODE, BETA_MAX,
-                                 D_MIN, D_MAX, SIGMA_MIN, SIGMA_MODE,
-                                 SIGMA_MAX, _node_degrees, _simulate_node,
+            from cascade import (_node_degrees, _simulate_node,
                                  CascadeNodeResult)
             rng = np.random.default_rng(seed)
             degree = _node_degrees(graph, edge_types)

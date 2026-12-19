@@ -8,6 +8,7 @@ the Python pre-check — decides whether a certificate is issued.
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -16,12 +17,22 @@ from scripts.priority_flow.certify import (
     ArchExport,
     CertifyError,
     certify,
+    gtsmdn_is_built,
     lean_module_source,
     load_export,
     precheck_downhill,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+
+# The end-to-end tests shell out to `lake build`. Against an unbuilt mathlib
+# that compiles the world and runs for hours, so guard on the built artifact
+# rather than on `lake` merely being installed. Restore it with:
+#     cd lean4-proofs && lake exe cache get && lake build GTSMDN
+needs_lean = pytest.mark.skipif(
+    shutil.which("lake") is None or not gtsmdn_is_built(REPO_ROOT),
+    reason="GTSMDN not built; run `lake exe cache get && lake build GTSMDN` in lean4-proofs",
+)
 
 GOOD_EXPORT = {
     "name": "purdue_demo",
@@ -134,6 +145,7 @@ def test_lean_module_source_shape():
 # ---------------------------------------------------------------- end-to-end
 
 
+@needs_lean
 def test_certify_good_export_issues_certificate(tmp_path):
     path = _write_export(tmp_path, GOOD_EXPORT)
     result = certify(path, repo_root=REPO_ROOT)
@@ -149,6 +161,7 @@ def test_certify_good_export_issues_certificate(tmp_path):
         result.lean_file.unlink(missing_ok=True)
 
 
+@needs_lean
 def test_certify_uphill_export_fails_at_lean_gate(tmp_path):
     """Even with the advisory pre-check disabled, the kernel refuses."""
     data = dict(

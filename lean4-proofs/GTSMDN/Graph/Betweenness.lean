@@ -249,7 +249,7 @@ noncomputable def bcOf (v : Fin n) : BC :=
    by exact_mod_cast g.bcNorm_le_one v⟩
 
 /-- Edge analogue of `bcOf`: edge centralities are bounded `BC` values
-too, grounding Corollary B.1.2f's comparison of edge and node BC in one
+too, grounding Remark B.1.2f's comparison of edge and node BC in one
 shared type. -/
 noncomputable def ebcOf (e : Fin n × Fin n) : BC :=
   ⟨(g.ebcNorm e : ℝ),

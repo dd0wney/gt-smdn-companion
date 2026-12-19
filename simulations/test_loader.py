@@ -72,6 +72,56 @@ class TestGraphdbPath:
         assert loader.resolve_graphdb_path((a, b)) == a
 
 
+def _write_model(root, model):
+    import json
+    (root / model).mkdir(parents=True)
+    (root / model / "snapshot.json").write_text(json.dumps(SNAP))
+
+
+class TestSnapshotLookup:
+    """The directory is chosen per model, not once for every model.
+
+    graphdb moved its tracked models under examples/, but a model built
+    locally (water_utility_composed) still lives in the legacy data/ tree.
+    Choosing the first directory that exists hid it, and the test that reads
+    it failed on any machine with both trees.
+    """
+
+    def test_a_model_only_in_a_later_candidate_is_found(self, monkeypatch, tmp_path):
+        monkeypatch.delenv(loader.GRAPHDB_PATH_ENV, raising=False)
+        first, legacy = tmp_path / "examples", tmp_path / "data"
+        first.mkdir()
+        _write_model(legacy, "composed")
+        monkeypatch.setattr(loader, "GRAPHDB_CANDIDATES", (first, legacy))
+        assert loader.load_snapshot("composed").name == "composed"
+
+    def test_an_earlier_candidate_wins_when_both_have_the_model(self, monkeypatch, tmp_path):
+        monkeypatch.delenv(loader.GRAPHDB_PATH_ENV, raising=False)
+        first, legacy = tmp_path / "examples", tmp_path / "data"
+        _write_model(first, "m")
+        _write_model(legacy, "m")
+        monkeypatch.setattr(loader, "GRAPHDB_CANDIDATES", (first, legacy))
+        assert loader.snapshot_path("m") == first / "m" / "snapshot.json"
+
+    def test_an_explicit_directory_is_not_searched_past(self, monkeypatch, tmp_path):
+        monkeypatch.delenv(loader.GRAPHDB_PATH_ENV, raising=False)
+        first, legacy = tmp_path / "examples", tmp_path / "data"
+        first.mkdir()
+        _write_model(legacy, "composed")
+        monkeypatch.setattr(loader, "GRAPHDB_CANDIDATES", (first, legacy))
+        with pytest.raises(FileNotFoundError, match=str(first)):
+            loader.load_snapshot("composed", first)
+
+    def test_the_env_override_is_not_searched_past(self, monkeypatch, tmp_path):
+        first, legacy = tmp_path / "examples", tmp_path / "data"
+        first.mkdir()
+        _write_model(legacy, "composed")
+        monkeypatch.setenv(loader.GRAPHDB_PATH_ENV, str(first))
+        monkeypatch.setattr(loader, "GRAPHDB_CANDIDATES", (first, legacy))
+        with pytest.raises(FileNotFoundError, match=str(first)):
+            loader.load_snapshot("composed")
+
+
 class TestSymmetry:
     """Principle 2c (undirected BC == Lean bcNorm) needs symmetric edge pairs."""
 

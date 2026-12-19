@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "GT-SMDN Companion: proofs and simulations for Protecting Critical Infrastructure"
+authors:
+  - family-names: Downey
+    given-names: Darragh
+license: MIT
+repository-code: "https://github.com/dd0wney/gt-smdn-companion"
+version: ebook-2026-12-19-r2
+date-released: 2026-12-19
+preferred-citation:
+  type: book
+  title: "Protecting Critical Infrastructure: A Game-Theoretic Approach to Security Modelling and Decision Networks"
+  authors:
+    - family-names: Downey
+      given-names: Darragh
+  year: 2025
+  isbn: "978-0-6467-2218-4"

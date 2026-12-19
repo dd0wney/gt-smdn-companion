@@ -6,7 +6,7 @@
   path must traverse. Such an edge carries the entire shortest-path flow of that
   pair — its pair-level edge dependency is `1`, the maximum — so it is at least
   as "between" `s` and `t` as any vertex. This is the universal mechanism behind
-  the book's Corollary B.1.2f ("edge BC dominates node BC"): the corollary's
+  the book's Remark B.1.2f ("edges and nodes"): the remark's
   *whole-graph* form is only existentially true (a peripheral cut edge can lose
   to a central node after normalization — see `GTSMDN.BetweennessCentrality`),
   but the per-pair maximality below is a theorem for every graph.
@@ -44,7 +44,7 @@ theorem edgeDep_eq_one_of_cut {e : Fin n × Fin n} {s t : Fin n}
   rw [if_neg (by have h1 := h.1; omega)]
   exact div_self (by exact_mod_cast h.1.ne')
 
-/-- **Per-pair cut maximality** — the universal mechanism behind Cor. B.1.2f:
+/-- **Per-pair cut maximality** — the universal mechanism behind Remark B.1.2f:
 a cut edge for `(s, t)` is at least as between `s` and `t` as any vertex `v`. -/
 theorem cut_dominates_node_pairwise {e : Fin n × Fin n} {s t : Fin n}
     (h : g.IsCutFor e s t) (v : Fin n) :

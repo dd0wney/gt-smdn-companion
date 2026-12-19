@@ -15,10 +15,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import csv
 import numpy as np
 from dataclasses import dataclass
-from loader import load_snapshot, GRAPHDB_PATH
+from loader import load_snapshot
 from bc import get_all_bc
-from gt_rq import run_gt_rq_simulation, adversarial_multiplier
-from metadata import make_metadata
 
 SEED = 42
 N_ITER = 5_000          # lighter run for sensitivity sweeps
@@ -184,7 +182,7 @@ def run_sensitivity() -> Path:
     high_sens = [r for r in rows if r.high_sensitivity]
     print(f"\n  Total rows: {len(rows)}")
     if high_sens:
-        print(f"  HIGH-SENSITIVITY parameters (±25% causes >50% output change):")
+        print("  HIGH-SENSITIVITY parameters (±25% causes >50% output change):")
         seen = set()
         for r in high_sens:
             key = (r.parameter, r.output_metric)
@@ -192,7 +190,7 @@ def run_sensitivity() -> Path:
                 seen.add(key)
                 print(f"    ✗ {r.parameter} → {r.output_metric}")
     else:
-        print(f"  ✓ No high-sensitivity parameters found at ±25% perturbation.")
+        print("  ✓ No high-sensitivity parameters found at ±25% perturbation.")
 
     path = write_csv(rows)
     print(f"\n  Written → {path.name}")

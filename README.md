@@ -21,7 +21,7 @@ Use this repository to check the book's maths yourself.
 | `lean4-proofs/GTSMDN/` | The proofs, in Lean 4 |
 | `lean4-proofs/Euclid/` | Supporting definitions and proofs that they build on |
 | `simulations/` | Monte Carlo simulations in Python |
-| `models/` | The fictional networks, and their centrality rankings |
+| `models/` | The fictional networks and their centrality rankings, exported from the reference Go implementation [graphdb](https://github.com/dd0wney/graphdb) (`examples/ot-representative-models`) |
 | `verification/` | Checks that separate implementations agree on the same numbers |
 | `scripts/priority_flow/` | A checker for one-way data flow in a network you describe |
 
@@ -54,6 +54,8 @@ The random seed is fixed, so repeat runs give the same numbers.
 
 You need [elan](https://github.com/leanprover/elan), the Lean installer. The first run downloads several gigabytes.
 
+Run `make proofs` first. The commands `make verify` and `make verify-models` need the proof build that `make proofs` produces.
+
 ```sh
 make proofs     # build every proof
 make audit      # confirm that no proof relies on an unproven assumption
@@ -61,6 +63,20 @@ make verify     # recompute the published rankings with the proven algorithm
 ```
 
 `make audit` accepts only Lean's three standard axioms: `propext`, `Classical.choice` and `Quot.sound`.
+
+## Commands named in the book
+
+The book prints the commands below. Run them from the top of this repository, after `make setup` (and `make proofs` for the Lean ones).
+
+| In the book | What it does |
+|---|---|
+| `make verify-models` | Recompute the published centrality rankings, with NetworkX and with the proven Lean algorithm |
+| `make verify-models-full` | The same, plus the full 114-node telecom ranking. This takes about two hours. |
+| `make priority-flow-coverage` | Count reachable attack paths before and after Priority Flow (Chapter 6) |
+| `make lean-audit` | The same as `make audit` |
+| `pytest verification/differential/` | The differential checks behind the rankings |
+
+Two commands in the book are not here yet. `make sl-table` and `make sl-table-check` produce the security-level campaign table in Chapter 8, and they also check the chapter's text, which is not public. The figures they produce are marked **[S]** in the book.
 
 ## Check your own network design
 
@@ -76,8 +92,10 @@ A pass means that **the design you described** has no route from a lower-priorit
 
 Please open an issue. Include the file, what you expected and what you got.
 
+This repository is generated from the book's source, so pull requests cannot be merged directly. Accepted fixes appear in the next generated release.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). The book itself is not covered by this licence.
 
-This repository is generated from the book's own source. `SOURCE.json` records the version it came from.
+This repository is generated from the book's own source. `SOURCE.json` records the version it came from. Each release is tagged with the name of the book revision it matches, which the book's copyright page gives.

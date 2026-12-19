@@ -166,12 +166,32 @@ end {ns}
 """
 
 
-def certify(export_path: Path, repo_root: Path, precheck: bool = True) -> CertResult:
+def gtsmdn_is_built(repo_root: Path) -> bool:
+    """Is the module a certificate imports actually compiled in this checkout?
+
+    ``lake build`` against an unbuilt mathlib compiles the world and can run
+    for hours, so callers use this to skip rather than hang.
+
+    The check targets ``GTSMDN/PriorityFlowChecker.olean`` specifically,
+    because that is what ``lean_module_source`` imports. There is deliberately
+    no top-level ``GTSMDN.olean`` to look for: the lakefile declares the
+    library as ``globs := #[.submodules \\`GTSMDN]``, so lake emits the
+    submodules and never a root artifact.
+    """
+    lean_root = Path(repo_root) / "lean4-proofs"
+    built = lean_root / ".lake" / "build" / "lib" / "lean" / "GTSMDN"
+    return (built / "PriorityFlowChecker.olean").exists()
+
+
+def certify(export_path: Path, repo_root: Path, precheck: bool = True,
+            timeout: float | None = 900) -> CertResult:
     """Generate and kernel-check a certificate for the export.
 
     Raises ``CertifyError`` on malformed exports or (when ``precheck``)
     on flows that visibly violate the rule. Returns a ``CertResult`` whose
-    ``success`` reflects the ``lake build`` outcome.
+    ``success`` reflects the ``lake build`` outcome. A build that exceeds
+    ``timeout`` seconds returns an unsuccessful result rather than hanging;
+    pass ``timeout=None`` to wait indefinitely.
     """
     export = load_export(export_path)
 
@@ -190,13 +210,24 @@ def certify(export_path: Path, repo_root: Path, precheck: bool = True) -> CertRe
     lean_file = cert_dir / f"Cert_{export.name}.lean"
     lean_file.write_text(lean_module_source(export))
 
-    proc = subprocess.run(
-        ["lake", "build", module],
-        cwd=lean_root,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    try:
+        proc = subprocess.run(
+            ["lake", "build", module],
+            cwd=lean_root,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        return CertResult(
+            success=False,
+            module=module,
+            lean_file=lean_file,
+            detail=(f"lake build exceeded {timeout}s. This usually means mathlib "
+                    "is not built in this checkout; run `lake exe cache get` in "
+                    "lean4-proofs first."),
+        )
     detail = proc.stdout + proc.stderr
 
     success = proc.returncode == 0
@@ -216,7 +247,7 @@ def main(argv: List[str] | None = None) -> int:
         "--repo-root",
         type=Path,
         default=Path(__file__).resolve().parents[2],
-        help="book repository root (default: inferred)",
+        help="repository root (default: inferred)",
     )
     parser.add_argument(
         "--no-precheck",

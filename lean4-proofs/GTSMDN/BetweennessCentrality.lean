@@ -63,11 +63,15 @@ noncomputable def BC_normalized (bc_raw : ℝ) (n : ℕ) : BC :=
    le_max_left 0 _,
    max_le (by norm_num) (min_le_right _ 1)⟩
 
-/-! ## Theorem B.2.2: BC-Risk Correspondence -/
+/-! ## Modelling Assumption B.2.2: BC and Risk
 
-/-- High BC nodes correspond to critical failure points.
-    This is formalized as: BC(v) > threshold → v is critical
--/
+The book states this as an assumption, not a theorem: a node with high BC is a
+good candidate for a critical failure point. Nothing here proves it. Lean can
+check how BC is defined and computed; it cannot check whether a high score
+means a real failure would be critical. -/
+
+/-- The threshold reading of the assumption, as a definition: a node is called
+    critical when its BC exceeds the threshold. -/
 def is_critical (bc : BC) (threshold : ℝ) : Prop :=
   bc.val > threshold
 
@@ -82,35 +86,47 @@ theorem high_bc_is_critical (bc : BC) (h : bc.val > CRITICAL_THRESHOLD) :
     is_critical bc CRITICAL_THRESHOLD :=
   h
 
-/-! ## Corollary B.1.2f: Edge BC Dominates Node BC -/
+/-! ## Remark B.1.2f: Edges and Nodes -/
 
-/-- Constructive witness: edge BC can exceed node BC.
-    Demonstrates with the "Steve scenario" from Chapter 5 where
-    the knowledge edge has BC = 1.0 while Steve's node BC = 0.89.
+/-- Existence only: some edge centrality exceeds some node centrality.
 
-    This is an existence proof — it shows the phenomenon is possible,
-    not that it always occurs. The existential form is *correct by design*:
-    whole-graph edge dominance is genuinely NOT universal, because edge BC
-    normalizes by `n(n-1)` and node BC by `(n-1)(n-2)`. Both directions are
-    kernel-checked on computed centralities in `GTSMDN.Graph.Scope`:
-    `node_can_dominate_every_edge` (a 5-vertex path where every edge loses to
-    the middle node) and `edge_can_dominate_every_node`.
+    The witness is the two-node graph `a → b`. Its one edge carries one of the
+    two ordered pairs, so its normalised BC is `1/2`, and neither node lies
+    between two others, so both score `0`. The statement is `∃` over two
+    bounded reals and carries no more than that.
 
-    What *is* universal is the per-pair mechanism, now a machine-checked
-    theorem `GTSMDN.FinDigraph.cut_dominates_node_pairwise`
-    (`GTSMDN.Graph.CutEdge`): an edge every shortest `s → t` path must cross
-    has `edgeDep s t e = 1`, the per-pair maximum, ≥ any vertex's `pairDep`.
-    `GTSMDN.FinDigraph.pathFix_edge_dominates` grounds that mechanism in a
-    concrete graph (kernel-checked), so the phenomenon below rests on computed
-    structure, not only the asserted literals here. -/
+    It is *not* the Steve scenario. No graph gives an edge a normalised BC
+    of `1.0`.
+    A shortest path that uses `a → b` cannot start at `b` or end at `a`, so
+    at most `(n-1)(n-2) + 1` of the `n(n-1)` ordered pairs can cross one edge,
+    and the normalised value is strictly below 1 for every `n ≥ 2`. In all six
+    published models the largest edge BC is below the largest node BC.
+
+    Whole-graph edge dominance is genuinely not universal: edge BC normalises
+    by `n(n-1)` and node BC by `(n-1)(n-2)`, so a peripheral cut edge loses to
+    a central node (on the path `0-1-2-3-4-5-6`, edge `(0,1)` has normalised BC
+    `12/42` while node `3` has `18/30`).
+
+    What *is* universal is the per-pair mechanism, a machine-checked theorem:
+    `GTSMDN.FinDigraph.cut_dominates_node_pairwise` (`GTSMDN.Graph.CutEdge`).
+    An edge every shortest `s → t` path must cross has `edgeDep s t e = 1`,
+    the per-pair maximum, at least any vertex's `pairDep`. That `1` is the
+    number the book's "perfect bottleneck" is entitled to, and it is a
+    statement about one pair, not about the graph.
+
+    Both directions of whole-graph dominance are kernel-checked on computed
+    centralities in `GTSMDN.Graph.Scope`: `node_can_dominate_every_edge` (a
+    5-vertex path where every edge loses to the middle node) and
+    `edge_can_dominate_every_node`. `GTSMDN.FinDigraph.pathFix_edge_dominates`
+    grounds the per-pair mechanism in a concrete graph, so the phenomenon
+    rests on computed structure, not only on the literals asserted here. -/
 theorem edge_bc_dominance_example :
     ∃ (bc_edge bc_node : BC), bc_edge.val > bc_node.val := by
-  -- Constructive proof: Steve scenario where knowledge edge BC = 1.0, Steve BC = 0.89
-  use ⟨1.0, by norm_num, by norm_num⟩
-  use ⟨0.89, by norm_num, by norm_num⟩
+  use ⟨1 / 2, by norm_num, by norm_num⟩
+  use ⟨0, le_refl _, zero_le_one⟩
   norm_num
 
-/-! ## Theorem B.3.2: BC Identifies Critical Nodes at Any Scale (Induction) -/
+/-! ## Structural Proposition B.3.2: BC Identifies Critical Nodes at Any Scale (base case only) -/
 
 /-- Base case: for n=3 nodes in path A-B-C, the middle node has highest BC.
 
@@ -129,25 +145,29 @@ theorem bc_base_case_path :
   simp only
   norm_num
 
-/-- **If** a node's BC does not fall, it stays critical. The hypothesis
-    `h_preserved` carries all the content and is *not* automatic as a network
-    grows: `GTSMDN.FinDigraph.growth_can_demote` exhibits a node whose BC drops
-    from `1` to `1/3` when one unrelated vertex is added. -/
+/-- Transitivity of `>` through `≥`, and nothing more.
+
+    This is not the inductive step of Structural Proposition B.3.2. `h_preserved` assumes the
+    node's BC did not fall when the graph grew, which is the claim an induction
+    would have to prove, and it is not automatic: normalised BC divides by
+    `(n-1)(n-2)`, so adding a leaf elsewhere lowers it.
+    `GTSMDN.FinDigraph.growth_can_demote` exhibits a node whose BC drops from
+    `1` to `1/3` when one unrelated vertex is added. No induction over graph
+    size exists in this library. -/
 theorem bc_preserves_criticality (bc_before bc_after : BC)
     (h_critical : bc_before.val > CRITICAL_THRESHOLD)
     (h_preserved : bc_after.val ≥ bc_before.val) :
     bc_after.val > CRITICAL_THRESHOLD := by
   linarith
 
-/-! ## Theorem B.3.6: Ignoring BC Leads to Absurd Decisions -/
+/-! ## Structural Proposition B.3.6: Ignoring BC Leads to Absurd Decisions -/
 
-/-- Constructive demonstration: the ratio between Steve's BC (0.89)
-    and an intern's BC (0.001) exceeds 100×, showing that treating
-    all nodes equally ignores order-of-magnitude risk differences.
+/-- Arithmetic: `0.89 / 0.001 > 100`.
 
-    This supports the reductio argument in Theorem B.3.6:
-    if BC were irrelevant, protecting Steve and the intern would
-    have equal priority — which contradicts operational reality. -/
+    Both numbers are typed in, not computed from a graph, so this checks a
+    division and is not a proof of Structural Proposition B.3.6. That proposition is an argument
+    about priorities, not a mathematical statement, and it is not
+    machine-checked. -/
 theorem bc_ratio_demonstrates_significance :
     let steve_bc : BC := ⟨0.89, by norm_num, by norm_num⟩
     let intern_bc : BC := ⟨0.001, by norm_num, by norm_num⟩

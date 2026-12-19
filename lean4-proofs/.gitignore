@@ -12,7 +12,7 @@
 .DS_Store
 Thumbs.db
 
-# Proof-search scratch candidates (keep the dir, ignore generated files)
+# Generated candidate modules (keep the dir, ignore generated files)
 /Search/*
 !/Search/.gitkeep
 

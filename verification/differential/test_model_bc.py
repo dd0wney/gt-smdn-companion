@@ -76,7 +76,7 @@ def test_committed_models_in_sync_with_graphdb_export(tmp_path: Path):
     assert export_main(["--out", str(tmp_path)]) == 0
     fresh = sorted(tmp_path.glob("*.json"))
     assert [p.name for p in fresh] == [p.name for p in MODEL_FILES]
-    for new, committed in zip(fresh, MODEL_FILES):
+    for new, committed in zip(fresh, MODEL_FILES, strict=True):
         assert new.read_text() == committed.read_text(), (
             f"{committed.name} is stale — rerun "
             "`.venv/bin/python -m verification.differential.export_ot_models`")

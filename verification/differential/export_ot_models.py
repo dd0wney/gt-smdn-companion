@@ -95,15 +95,27 @@ def export_model(snapshot_name: str, results_key: str, results: dict,
 
     crosscheck_networkx(names, edges, expected, results_key)
 
-    # Stable node order by snapshot ID; expected_node_bc in ranking order.
-    ordered_ids = sorted(names)
+    # Canonical ordering, so that re-exporting an unchanged model reproduces
+    # the committed file byte for byte. Sorting by *name* rather than by
+    # snapshot ID matters: graphdb may reassign IDs between snapshots, which
+    # previously reordered `nodes` without changing the graph. Edge order and
+    # node order carry no meaning — betweenness centrality is invariant to
+    # both, and CheckModelBC.lean resolves edges by name lookup.
+    #
+    # `expected_node_bc` is the exception and stays in ranking order, because
+    # CheckModelBC.lean truncates with `take k` and relies on the most central
+    # nodes appearing first. Name is the tie-break, so that equal scores (the
+    # symmetric switches in the water models) do not shuffle between runs.
     out = {
         "name": results_key,
         "convention": CONVENTION,
         "source": f"graphdb examples/ot-representative-models data/{snapshot_name} + results.json",
-        "nodes": [names[i] for i in ordered_ids],
-        "edges": [[names[a], names[b]] for a, b in edges],
-        "expected_node_bc": [[entry["name"], float(entry["bc"])] for entry in rankings],
+        "nodes": sorted(names.values()),
+        "edges": sorted([names[a], names[b]] for a, b in edges),
+        "expected_node_bc": sorted(
+            ([entry["name"], float(entry["bc"])] for entry in rankings),
+            key=lambda pair: (-pair[1], pair[0]),
+        ),
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{results_key}.json"

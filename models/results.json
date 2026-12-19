@@ -96,14 +96,14 @@
         "rank": 13
       },
       {
-        "name": "Email_Server",
+        "name": "ERP_System",
         "bc": 0.0062211981566820266,
         "node_type": "technical",
         "level": "L4_IT",
         "rank": 14
       },
       {
-        "name": "ERP_System",
+        "name": "Email_Server",
         "bc": 0.0062211981566820266,
         "node_type": "technical",
         "level": "L4_IT",
@@ -152,87 +152,87 @@
         "rank": 21
       },
       {
-        "name": "Patch_Approval",
-        "bc": 0,
-        "node_type": "process",
-        "level": "Process",
-        "rank": 22
-      },
-      {
-        "name": "PLC_Turbine1",
+        "name": "PLC_Substation",
         "bc": 0,
         "node_type": "technical",
         "level": "L0_Process",
-        "rank": 23
+        "rank": 22
       },
       {
         "name": "AD_Server_OT",
         "bc": 0,
         "node_type": "technical",
         "level": "L3_SiteOps",
+        "rank": 23
+      },
+      {
+        "name": "PLC_Turbine1",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "L0_Process",
         "rank": 24
-      },
-      {
-        "name": "Patch_Server",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "L3_SiteOps",
-        "rank": 25
-      },
-      {
-        "name": "Change_Mgmt_Process",
-        "bc": 0,
-        "node_type": "process",
-        "level": "Process",
-        "rank": 26
-      },
-      {
-        "name": "PLC_Turbine2",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "L0_Process",
-        "rank": 27
-      },
-      {
-        "name": "PLC_Substation",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "L0_Process",
-        "rank": 28
-      },
-      {
-        "name": "AD_Server_IT",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "L4_IT",
-        "rank": 29
       },
       {
         "name": "Vendor_Access_Process",
         "bc": 0,
         "node_type": "process",
         "level": "Process",
-        "rank": 30
+        "rank": 25
       },
       {
         "name": "RTU_Remote1",
         "bc": 0,
         "node_type": "technical",
         "level": "L0_Process",
-        "rank": 31
+        "rank": 26
       },
       {
-        "name": "RTU_Remote2",
+        "name": "Change_Mgmt_Process",
+        "bc": 0,
+        "node_type": "process",
+        "level": "Process",
+        "rank": 27
+      },
+      {
+        "name": "Patch_Server",
         "bc": 0,
         "node_type": "technical",
-        "level": "L0_Process",
-        "rank": 32
+        "level": "L3_SiteOps",
+        "rank": 28
       },
       {
         "name": "Eng_Workstation",
         "bc": 0,
         "node_type": "technical",
         "level": "L2_Supervisory",
+        "rank": 29
+      },
+      {
+        "name": "PLC_Turbine2",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "L0_Process",
+        "rank": 30
+      },
+      {
+        "name": "Patch_Approval",
+        "bc": 0,
+        "node_type": "process",
+        "level": "Process",
+        "rank": 31
+      },
+      {
+        "name": "AD_Server_IT",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "L4_IT",
+        "rank": 32
+      },
+      {
+        "name": "RTU_Remote2",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "L0_Process",
         "rank": 33
       }
     ],
@@ -333,28 +333,28 @@
         "rank": 12
       },
       {
-        "name": "Control_Op1",
+        "name": "Control_Op2",
         "bc": 0.034408602150537634,
         "node_type": "human",
         "level": "Human",
         "rank": 13
       },
       {
-        "name": "Control_Op2",
+        "name": "Control_Op1",
         "bc": 0.034408602150537634,
         "node_type": "human",
         "level": "Human",
         "rank": 14
       },
       {
-        "name": "ERP_System",
+        "name": "Email_Server",
         "bc": 0.03004608294930875,
         "node_type": "technical",
         "level": "L4_IT",
         "rank": 15
       },
       {
-        "name": "Email_Server",
+        "name": "ERP_System",
         "bc": 0.03004608294930875,
         "node_type": "technical",
         "level": "L4_IT",
@@ -389,87 +389,87 @@
         "rank": 20
       },
       {
-        "name": "PLC_Turbine1",
+        "name": "Patch_Server",
         "bc": 0,
         "node_type": "technical",
-        "level": "L0_Process",
+        "level": "L3_SiteOps",
         "rank": 21
-      },
-      {
-        "name": "RTU_Remote1",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "L0_Process",
-        "rank": 22
       },
       {
         "name": "AD_Server_OT",
         "bc": 0,
         "node_type": "technical",
         "level": "L3_SiteOps",
-        "rank": 23
+        "rank": 22
       },
       {
         "name": "PLC_Substation",
         "bc": 0,
         "node_type": "technical",
         "level": "L0_Process",
-        "rank": 24
-      },
-      {
-        "name": "RTU_Remote2",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "L0_Process",
-        "rank": 25
-      },
-      {
-        "name": "Patch_Approval",
-        "bc": 0,
-        "node_type": "process",
-        "level": "Process",
-        "rank": 26
-      },
-      {
-        "name": "Change_Mgmt_Process",
-        "bc": 0,
-        "node_type": "process",
-        "level": "Process",
-        "rank": 27
-      },
-      {
-        "name": "PLC_Turbine2",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "L0_Process",
-        "rank": 28
-      },
-      {
-        "name": "AD_Server_IT",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "L4_IT",
-        "rank": 29
-      },
-      {
-        "name": "Patch_Server",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "L3_SiteOps",
-        "rank": 30
+        "rank": 23
       },
       {
         "name": "Vendor_Access_Process",
         "bc": 0,
         "node_type": "process",
         "level": "Process",
-        "rank": 31
+        "rank": 24
+      },
+      {
+        "name": "Patch_Approval",
+        "bc": 0,
+        "node_type": "process",
+        "level": "Process",
+        "rank": 25
+      },
+      {
+        "name": "PLC_Turbine1",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "L0_Process",
+        "rank": 26
+      },
+      {
+        "name": "AD_Server_IT",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "L4_IT",
+        "rank": 27
+      },
+      {
+        "name": "Change_Mgmt_Process",
+        "bc": 0,
+        "node_type": "process",
+        "level": "Process",
+        "rank": 28
+      },
+      {
+        "name": "RTU_Remote1",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "L0_Process",
+        "rank": 29
+      },
+      {
+        "name": "RTU_Remote2",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "L0_Process",
+        "rank": 30
       },
       {
         "name": "Eng_Workstation",
         "bc": 0,
         "node_type": "technical",
         "level": "L2_Supervisory",
+        "rank": 31
+      },
+      {
+        "name": "PLC_Turbine2",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "L0_Process",
         "rank": 32
       }
     ],
@@ -549,28 +549,28 @@
         "rank": 9
       },
       {
-        "name": "SIS_Controller",
-        "bc": 0.07905138339920947,
-        "node_type": "technical",
-        "level": "Safety",
-        "rank": 10
-      },
-      {
         "name": "Safety_Engineer",
         "bc": 0.07905138339920947,
         "node_type": "human",
         "level": "Human",
+        "rank": 10
+      },
+      {
+        "name": "SIS_Controller",
+        "bc": 0.07905138339920947,
+        "node_type": "technical",
+        "level": "Safety",
         "rank": 11
       },
       {
-        "name": "Op_Console2",
+        "name": "Op_Console1",
         "bc": 0.04150197628458498,
         "node_type": "technical",
         "level": "DCS",
         "rank": 12
       },
       {
-        "name": "Op_Console1",
+        "name": "Op_Console2",
         "bc": 0.04150197628458498,
         "node_type": "technical",
         "level": "DCS",
@@ -591,17 +591,17 @@
         "rank": 15
       },
       {
-        "name": "Internet_GW",
+        "name": "DCS_Controller2",
         "bc": 0,
         "node_type": "technical",
-        "level": "Corporate",
+        "level": "DCS",
         "rank": 16
       },
       {
-        "name": "ESD_Panel",
+        "name": "Remote_Access",
         "bc": 0,
         "node_type": "technical",
-        "level": "Safety",
+        "level": "DMZ",
         "rank": 17
       },
       {
@@ -612,45 +612,45 @@
         "rank": 18
       },
       {
-        "name": "ERP",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "Corporate",
-        "rank": 19
-      },
-      {
-        "name": "Remote_Access",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "DMZ",
-        "rank": 20
-      },
-      {
-        "name": "DCS_Controller2",
+        "name": "DCS_Controller1",
         "bc": 0,
         "node_type": "technical",
         "level": "DCS",
-        "rank": 21
+        "rank": 19
+      },
+      {
+        "name": "ESD_Panel",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "Safety",
+        "rank": 20
       },
       {
         "name": "Patch_Relay",
         "bc": 0,
         "node_type": "technical",
         "level": "DMZ",
-        "rank": 22
-      },
-      {
-        "name": "DCS_Controller1",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "DCS",
-        "rank": 23
+        "rank": 21
       },
       {
         "name": "MES_Server",
         "bc": 0,
         "node_type": "technical",
         "level": "Site",
+        "rank": 22
+      },
+      {
+        "name": "Internet_GW",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "Corporate",
+        "rank": 23
+      },
+      {
+        "name": "ERP",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "Corporate",
         "rank": 24
       }
     ],
@@ -674,21 +674,21 @@
         "rank": 1
       },
       {
-        "name": "Switch_A",
+        "name": "Switch_B",
         "bc": 0.4545454545454546,
         "node_type": "technical",
         "level": "Flat",
         "rank": 2
       },
       {
-        "name": "Switch_B",
+        "name": "Switch_A",
         "bc": 0.4545454545454546,
         "node_type": "technical",
         "level": "Flat",
         "rank": 3
       },
       {
-        "name": "PLC_Pumping",
+        "name": "Operator_PC",
         "bc": 0,
         "node_type": "technical",
         "level": "Flat",
@@ -709,49 +709,49 @@
         "rank": 6
       },
       {
-        "name": "PLC_Chlorine",
+        "name": "HMI_2",
         "bc": 0,
         "node_type": "technical",
         "level": "Flat",
         "rank": 7
       },
       {
-        "name": "HMI_1",
+        "name": "SCADA_Server",
         "bc": 0,
         "node_type": "technical",
         "level": "Flat",
         "rank": 8
       },
       {
-        "name": "HMI_2",
+        "name": "Historian",
         "bc": 0,
         "node_type": "technical",
         "level": "Flat",
         "rank": 9
       },
       {
-        "name": "Historian",
+        "name": "HMI_1",
         "bc": 0,
         "node_type": "technical",
         "level": "Flat",
         "rank": 10
       },
       {
-        "name": "Operator_PC",
+        "name": "Eng_Laptop",
         "bc": 0,
         "node_type": "technical",
         "level": "Flat",
         "rank": 11
       },
       {
-        "name": "SCADA_Server",
+        "name": "PLC_Chlorine",
         "bc": 0,
         "node_type": "technical",
         "level": "Flat",
         "rank": 12
       },
       {
-        "name": "Eng_Laptop",
+        "name": "PLC_Pumping",
         "bc": 0,
         "node_type": "technical",
         "level": "Flat",
@@ -775,94 +775,94 @@
         "rank": 1
       },
       {
-        "name": "Switch_A",
-        "bc": 0.4230769230769231,
-        "node_type": "technical",
-        "level": "Flat",
-        "rank": 2
-      },
-      {
         "name": "Switch_C",
         "bc": 0.4230769230769231,
         "node_type": "technical",
-        "level": "Flat",
-        "rank": 3
+        "level": "VLAN",
+        "rank": 2
       },
       {
         "name": "Switch_B",
         "bc": 0.4230769230769231,
         "node_type": "technical",
-        "level": "Flat",
+        "level": "VLAN",
+        "rank": 3
+      },
+      {
+        "name": "Switch_A",
+        "bc": 0.4230769230769231,
+        "node_type": "technical",
+        "level": "VLAN",
         "rank": 4
-      },
-      {
-        "name": "HMI_2",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "Flat",
-        "rank": 5
-      },
-      {
-        "name": "SCADA_Server",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "Flat",
-        "rank": 6
-      },
-      {
-        "name": "Historian",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "Flat",
-        "rank": 7
-      },
-      {
-        "name": "PLC_Pumping",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "Flat",
-        "rank": 8
-      },
-      {
-        "name": "PLC_Filtration",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "Flat",
-        "rank": 9
-      },
-      {
-        "name": "HMI_1",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "Flat",
-        "rank": 10
-      },
-      {
-        "name": "PLC_Chlorine",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "Flat",
-        "rank": 11
-      },
-      {
-        "name": "Eng_Laptop",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "Flat",
-        "rank": 12
       },
       {
         "name": "Operator_PC",
         "bc": 0,
         "node_type": "technical",
-        "level": "Flat",
-        "rank": 13
+        "level": "VLAN",
+        "rank": 5
+      },
+      {
+        "name": "Historian",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "VLAN",
+        "rank": 6
+      },
+      {
+        "name": "Eng_Laptop",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "VLAN",
+        "rank": 7
       },
       {
         "name": "Router_WAN",
         "bc": 0,
         "node_type": "technical",
-        "level": "Flat",
+        "level": "VLAN",
+        "rank": 8
+      },
+      {
+        "name": "PLC_Chlorine",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "VLAN",
+        "rank": 9
+      },
+      {
+        "name": "PLC_Filtration",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "VLAN",
+        "rank": 10
+      },
+      {
+        "name": "PLC_Pumping",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "VLAN",
+        "rank": 11
+      },
+      {
+        "name": "HMI_1",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "VLAN",
+        "rank": 12
+      },
+      {
+        "name": "HMI_2",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "VLAN",
+        "rank": 13
+      },
+      {
+        "name": "SCADA_Server",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "VLAN",
         "rank": 14
       }
     ],
@@ -1101,7 +1101,7 @@
       },
       {
         "name": "SIEM_Telecom",
-        "bc": 0.011633922210117052,
+        "bc": 0.01163392221011705,
         "node_type": "technical",
         "level": "NOC",
         "rank": 33
@@ -1290,7 +1290,7 @@
       },
       {
         "name": "Corp_Email",
-        "bc": 0.0020651127877157546,
+        "bc": 0.002065112787715755,
         "node_type": "technical",
         "level": "Corporate_IT",
         "rank": 60
@@ -1345,14 +1345,14 @@
         "rank": 67
       },
       {
-        "name": "Cell_Regional_2",
+        "name": "Cell_Regional_1",
         "bc": 0.001466235651810207,
         "node_type": "technical",
         "level": "Access_Network",
         "rank": 68
       },
       {
-        "name": "Cell_Regional_1",
+        "name": "Cell_Regional_2",
         "bc": 0.001466235651810207,
         "node_type": "technical",
         "level": "Access_Network",
@@ -1464,14 +1464,14 @@
         "rank": 84
       },
       {
-        "name": "Cell_CBD_3",
+        "name": "Cell_Emergency_HQ",
         "bc": 0.00020523838080728092,
         "node_type": "technical",
         "level": "Access_Network",
         "rank": 85
       },
       {
-        "name": "Cell_Emergency_HQ",
+        "name": "Cell_CBD_3",
         "bc": 0.00020523838080728092,
         "node_type": "technical",
         "level": "Access_Network",
@@ -1485,38 +1485,38 @@
         "rank": 87
       },
       {
-        "name": "Police_Radio_GW",
-        "bc": 0,
-        "node_type": "external",
-        "level": "Sector_Emergency",
-        "rank": 88
-      },
-      {
-        "name": "Disaster_Recovery",
-        "bc": 0,
-        "node_type": "process",
-        "level": "Process",
-        "rank": 89
-      },
-      {
-        "name": "Grid_SCADA_Comms",
+        "name": "Gas_Pipeline_Comms",
         "bc": 0,
         "node_type": "external",
         "level": "Sector_Energy",
-        "rank": 90
+        "rank": 88
       },
       {
-        "name": "Bank_Trading_Floor",
+        "name": "Bank_SWIFT_Gateway",
         "bc": 0,
         "node_type": "external",
         "level": "Sector_Banking",
+        "rank": 89
+      },
+      {
+        "name": "Bank_Branch_WAN",
+        "bc": 0,
+        "node_type": "external",
+        "level": "Sector_Banking",
+        "rank": 90
+      },
+      {
+        "name": "Fire_Dispatch",
+        "bc": 0,
+        "node_type": "external",
+        "level": "Sector_Emergency",
         "rank": 91
       },
       {
-        "name": "Traffic_Mgmt_System",
+        "name": "Ambulance_Dispatch",
         "bc": 0,
         "node_type": "external",
-        "level": "Sector_Transport",
+        "level": "Sector_Emergency",
         "rank": 92
       },
       {
@@ -1527,165 +1527,165 @@
         "rank": 93
       },
       {
-        "name": "NMS_Secondary",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "NOC",
-        "rank": 94
-      },
-      {
-        "name": "Gateway_Internet",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "Interconnection",
-        "rank": 95
-      },
-      {
         "name": "Bank_ATM_Network",
         "bc": 0,
         "node_type": "external",
         "level": "Sector_Banking",
-        "rank": 96
-      },
-      {
-        "name": "RADIUS_Server",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "BSS_OSS",
-        "rank": 97
-      },
-      {
-        "name": "Hospital_Network",
-        "bc": 0,
-        "node_type": "external",
-        "level": "Sector_Healthcare",
-        "rank": 98
-      },
-      {
-        "name": "Bank_SWIFT_Gateway",
-        "bc": 0,
-        "node_type": "external",
-        "level": "Sector_Banking",
-        "rank": 99
-      },
-      {
-        "name": "Performance_Monitor",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "NOC",
-        "rank": 100
-      },
-      {
-        "name": "Gas_Pipeline_Comms",
-        "bc": 0,
-        "node_type": "external",
-        "level": "Sector_Energy",
-        "rank": 101
-      },
-      {
-        "name": "Telehealth_Platform",
-        "bc": 0,
-        "node_type": "external",
-        "level": "Sector_Healthcare",
-        "rank": 102
-      },
-      {
-        "name": "Triple_Zero_Centre",
-        "bc": 0,
-        "node_type": "external",
-        "level": "Sector_Emergency",
-        "rank": 103
-      },
-      {
-        "name": "Port_Operations",
-        "bc": 0,
-        "node_type": "external",
-        "level": "Sector_Transport",
-        "rank": 104
-      },
-      {
-        "name": "Corp_AD",
-        "bc": 0,
-        "node_type": "technical",
-        "level": "Corporate_IT",
-        "rank": 105
-      },
-      {
-        "name": "Pathology_WAN",
-        "bc": 0,
-        "node_type": "external",
-        "level": "Sector_Healthcare",
-        "rank": 106
-      },
-      {
-        "name": "Rail_SCADA_Comms",
-        "bc": 0,
-        "node_type": "external",
-        "level": "Sector_Transport",
-        "rank": 107
-      },
-      {
-        "name": "Fire_Dispatch",
-        "bc": 0,
-        "node_type": "external",
-        "level": "Sector_Emergency",
-        "rank": 108
-      },
-      {
-        "name": "Capacity_Planning",
-        "bc": 0,
-        "node_type": "process",
-        "level": "Process",
-        "rank": 109
-      },
-      {
-        "name": "NOC_Operator_2",
-        "bc": 0,
-        "node_type": "human",
-        "level": "Human",
-        "rank": 110
-      },
-      {
-        "name": "Ambulance_Dispatch",
-        "bc": 0,
-        "node_type": "external",
-        "level": "Sector_Emergency",
-        "rank": 111
-      },
-      {
-        "name": "NOC_Operator_1",
-        "bc": 0,
-        "node_type": "human",
-        "level": "Human",
-        "rank": 112
+        "rank": 94
       },
       {
         "name": "Substation_Comms",
         "bc": 0,
         "node_type": "external",
         "level": "Sector_Energy",
-        "rank": 113
+        "rank": 95
       },
       {
-        "name": "Bank_Branch_WAN",
+        "name": "RADIUS_Server",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "BSS_OSS",
+        "rank": 96
+      },
+      {
+        "name": "Pathology_WAN",
+        "bc": 0,
+        "node_type": "external",
+        "level": "Sector_Healthcare",
+        "rank": 97
+      },
+      {
+        "name": "Corp_AD",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "Corporate_IT",
+        "rank": 98
+      },
+      {
+        "name": "Grid_SCADA_Comms",
+        "bc": 0,
+        "node_type": "external",
+        "level": "Sector_Energy",
+        "rank": 99
+      },
+      {
+        "name": "NOC_Operator_1",
+        "bc": 0,
+        "node_type": "human",
+        "level": "Human",
+        "rank": 100
+      },
+      {
+        "name": "Disaster_Recovery",
+        "bc": 0,
+        "node_type": "process",
+        "level": "Process",
+        "rank": 101
+      },
+      {
+        "name": "Hospital_Network",
+        "bc": 0,
+        "node_type": "external",
+        "level": "Sector_Healthcare",
+        "rank": 102
+      },
+      {
+        "name": "Rail_SCADA_Comms",
+        "bc": 0,
+        "node_type": "external",
+        "level": "Sector_Transport",
+        "rank": 103
+      },
+      {
+        "name": "NOC_Operator_2",
+        "bc": 0,
+        "node_type": "human",
+        "level": "Human",
+        "rank": 104
+      },
+      {
+        "name": "Telehealth_Platform",
+        "bc": 0,
+        "node_type": "external",
+        "level": "Sector_Healthcare",
+        "rank": 105
+      },
+      {
+        "name": "Performance_Monitor",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "NOC",
+        "rank": 106
+      },
+      {
+        "name": "Gateway_Internet",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "Interconnection",
+        "rank": 107
+      },
+      {
+        "name": "Capacity_Planning",
+        "bc": 0,
+        "node_type": "process",
+        "level": "Process",
+        "rank": 108
+      },
+      {
+        "name": "Bank_Trading_Floor",
         "bc": 0,
         "node_type": "external",
         "level": "Sector_Banking",
+        "rank": 109
+      },
+      {
+        "name": "Triple_Zero_Centre",
+        "bc": 0,
+        "node_type": "external",
+        "level": "Sector_Emergency",
+        "rank": 110
+      },
+      {
+        "name": "NMS_Secondary",
+        "bc": 0,
+        "node_type": "technical",
+        "level": "NOC",
+        "rank": 111
+      },
+      {
+        "name": "Police_Radio_GW",
+        "bc": 0,
+        "node_type": "external",
+        "level": "Sector_Emergency",
+        "rank": 112
+      },
+      {
+        "name": "Traffic_Mgmt_System",
+        "bc": 0,
+        "node_type": "external",
+        "level": "Sector_Transport",
+        "rank": 113
+      },
+      {
+        "name": "Port_Operations",
+        "bc": 0,
+        "node_type": "external",
+        "level": "Sector_Transport",
         "rank": 114
       }
     ],
     "invisible_node_share": 0.3450967024483447,
-    "top_invisible_node": "Senior_Network_Eng",
-    "top_invisible_bc": 0.40577433934717677,
-    "top_technical_node": "Core_Router_SYD",
-    "top_technical_bc": 0.4345970584653921,
-    "invisible_multiplier": 0.9336794427003455,
     "node_type_counts": {
       "external": 18,
       "human": 22,
       "process": 8,
       "technical": 66
     },
+    "top_invisible_node": "Senior_Network_Eng",
+    "top_invisible_bc": 0.40577433934717677,
+    "top_technical_node": "Core_Router_SYD",
+    "top_technical_bc": 0.4345970584653921,
+    "invisible_multiplier": 0.9336794427003455,
     "gateway_analysis": [
       {
         "name": "Gateway_Emergency",
@@ -1771,6 +1771,18 @@
         }
       },
       {
+        "node_name": "Gateway_Emergency",
+        "sectors_affected": 1,
+        "external_nodes_lost": 3,
+        "sector_details": {
+          "Sector_Emergency": [
+            "Triple_Zero_Centre",
+            "CAD_System",
+            "Police_Radio_GW"
+          ]
+        }
+      },
+      {
         "node_name": "Gateway_Healthcare",
         "sectors_affected": 1,
         "external_nodes_lost": 3,
@@ -1803,18 +1815,6 @@
             "Grid_SCADA_Comms",
             "Gas_Pipeline_Comms",
             "Substation_Comms"
-          ]
-        }
-      },
-      {
-        "node_name": "Gateway_Emergency",
-        "sectors_affected": 1,
-        "external_nodes_lost": 3,
-        "sector_details": {
-          "Sector_Emergency": [
-            "Triple_Zero_Centre",
-            "CAD_System",
-            "Police_Radio_GW"
           ]
         }
       }
