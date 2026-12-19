@@ -1,12 +1,12 @@
 PYTHON := .venv/bin/python
 
-.PHONY: setup test simulate proofs audit verify certify verify-models verify-models-full priority-flow-coverage lean-audit
+.PHONY: setup test simulate proofs audit verify certify verify-models verify-models-full priority-flow-coverage lean-audit reproduce
 
 setup:
 	uv sync
 
 test:
-	$(PYTHON) -m pytest simulations verification/differential -q -k "not lean"
+	$(PYTHON) -m pytest simulations verification/differential scripts/tests -q -k "not lean"
 
 simulate:
 	mkdir -p output/simulations
@@ -38,3 +38,7 @@ priority-flow-coverage:
 	$(PYTHON) -m scripts.priority_flow.coverage
 
 lean-audit: audit
+
+# Run every command in REPRODUCE.md. It rebuilds nothing, so run `make setup proofs` first.
+reproduce:
+	$(PYTHON) -m scripts.check_reproduce REPRODUCE.md

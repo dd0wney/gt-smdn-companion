@@ -4,7 +4,7 @@
 
 The machine-checked proofs and simulations behind *Protecting Critical Infrastructure* by Darragh Downey.
 
-Use this repository to check the book's maths yourself.
+Use this repository to check the book's maths yourself. To rerun a result from the book, see [REPRODUCE.md](REPRODUCE.md).
 
 ## What this does and does not show
 

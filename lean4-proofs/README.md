@@ -13,7 +13,7 @@ These proofs formalize key theorems from:
 > Darragh Downey, 2025 (first edition)
 > ISBN: 978-0-6467-2218-4 (ebook)
 >
-> The proofs match the ebook revision of December 2026, release tag `ebook-2026-12-19-r2`.
+> The proofs match the ebook revision of December 2026, release tag `ebook-2026-12-19-r4`.
 
 ## Formalized Theorems
 
@@ -209,14 +209,14 @@ If you use these proofs in academic work, please cite:
   author    = {Downey, Darragh},
   year      = {2025},
   isbn      = {978-0-6467-2218-4},
-  note      = {Ebook revision of December 2026, release tag ebook-2026-12-19-r2}
+  note      = {Ebook revision of December 2026, release tag ebook-2026-12-19-r4}
 }
 
 @software{gtsmdn_proofs,
   title     = {GT-SMDN Formal Proofs in Lean 4},
   author    = {Downey, Darragh},
   year      = {2026},
-  version   = {ebook-2026-12-19-r2},
+  version   = {ebook-2026-12-19-r4},
   url       = {https://github.com/dd0wney/gt-smdn-companion}
 }
 ```
