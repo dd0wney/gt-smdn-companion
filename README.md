@@ -1,5 +1,7 @@
 # GT-SMDN Companion
 
+<a href="https://ot-it-cyber.com/book"><img src="docs/cover.png" width="180" align="right" alt="Cover of Protecting Critical Infrastructure by Darragh Downey"></a>
+
 The machine-checked proofs and simulations behind *Protecting Critical Infrastructure* by Darragh Downey.
 
 Use this repository to check the book's maths yourself.
@@ -36,7 +38,7 @@ Use this repository to check the book's maths yourself.
 | Share of time secure (Chapter 2) | `lean4-proofs/GTSMDN/SemiMarkov.lean` |
 | Priority Flow (Appendix D, D.2.1) | `lean4-proofs/GTSMDN/PriorityFlow.lean` |
 
-Steve scores 0.668 in the 33-node model here. The book's 0.89 is an illustration for a larger utility, and no network map for it exists. A centrality score belongs to one network, so the two are not comparable.
+Steve scores 0.668 in the 33-node model here. The book's 0.89 is an illustrative composite: no single facility produced it, and no network map for it exists. A centrality score belongs to one network, so the two are not comparable.
 
 ## Run the simulations
 
